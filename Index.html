@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="وب‌سایت شخصی محمد حسین ترکان؛ طراح وب و رابط کاربری">
+  <title>Torkan.Studio | محمد حسین ترکان</title>
+
+  <!-- فونت‌های اصلی: وزیرمتن برای فارسی و Inter برای متن لاتین -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #0d1425;
+      --surface: #20283f;
+      --surface-2: #252d46;
+      --purple: #7045f5;
+      --purple-2: #8554ff;
+      --blue: #39a9ff;
+      --cyan: #45d6dc;
+      --text: #f4f4fa;
+      --muted: #aab4c8;
+      --line: rgba(139, 158, 190, .16);
+      --container: 944px;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+
+    /* Header */
+    .site-header {
+      height: 63px;
+      width: 100%;
+      background: rgba(11, 16, 32, .97);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 20;
+    }
+    .header-inner {
+      width: min(944px, calc(100% - 80px));
+      height: 100%;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; direction: ltr; white-space: nowrap; }
+    .brand img { width: 28px; height: 28px; object-fit: contain; }
+    .brand-name { font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -.3px; }
+    .brand-name span { color: var(--purple-2); }
+    .main-nav { display: flex; align-items: center; gap: 32px; direction: rtl; height: 100%; }
+    .main-nav a {
+      color: #d7dbe7; font-size: 14px; height: 100%;
+      display: inline-flex; align-items: center; position: relative;
+      transition: color .2s ease;
+    }
+    .main-nav a:hover, .main-nav a.active { color: #fff; }
+    .main-nav a.active::after {
+      content: ""; position: absolute; bottom: 0; right: 50%;
+      transform: translateX(50%); width: 24px; height: 3px;
+      background: var(--purple-2); border-radius: 3px 3px 0 0;
+    }
+    .resume-btn {
+      height: 35px; min-width: 110px; padding: 0 13px;
+      border-radius: 18px; display: inline-flex; align-items: center;
+      justify-content: center; gap: 8px; color: white; font-size: 12px;
+      font-weight: 600; direction: rtl;
+      background: linear-gradient(110deg, #7045f5, #8554ff);
+      box-shadow: 0 5px 18px rgba(112,69,245,.18);
+    }
+    .resume-btn:hover, .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .menu-toggle { display: none; background: none; border: 0; color: white; font-size: 21px; }
+
+    /* Hero */
+    .hero {
+      min-height: 455px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 48%, rgba(112,69,245,.18), transparent 34%),
+        radial-gradient(ellipse at 72% 68%, rgba(35,154,255,.13), transparent 31%),
+        linear-gradient(105deg, #0b1020 15%, #10172b 58%, #17152f 100%);
+      border-bottom: 1px solid rgba(139,158,190,.08);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(94,117,220,.13);
+      width: 680px; height: 420px; border-radius: 48% 52% 62% 38%;
+      transform: rotate(-24deg); right: -120px; top: 18px;
+    }
+    .hero::after {
+      width: 570px; height: 340px; right: -30px; top: 95px;
+      border-color: rgba(133,84,255,.13); transform: rotate(21deg);
+    }
+    .hero-glow {
+      position: absolute; width: 380px; height: 380px; right: 12%;
+      top: 20px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(53,151,255,.22), rgba(112,69,245,.13) 42%, transparent 72%);
+      filter: blur(20px);
+    }
+    .hero-inner {
+      position: relative; z-index: 1; min-height: 455px;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      gap: 35px; direction: ltr;
+    }
+    .hero-copy { direction: rtl; text-align: right; padding: 30px 0 35px 0; max-width: 370px; }
+    .hero-title { margin: 0 0 17px; font-size: clamp(29px, 4vw, 42px); line-height: 1.35; font-weight: 900; letter-spacing: -.8px; }
+    .hero-title span { display: block; color: #a78bff; }
+    .hero-description { color: #d0d5e2; font-size: 16px; line-height: 1.8; margin: 0 0 23px; max-width: 360px; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; direction: ltr; justify-content: flex-start; }
+    .btn {
+      min-height: 45px; border-radius: 30px; padding: 0 20px;
+      display: inline-flex; justify-content: center; align-items: center;
+      gap: 9px; font-size: 13px; font-weight: 600; transition: .2s ease;
+    }
+    .btn-primary { background: linear-gradient(110deg, #7045f5, #8554ff); color: #fff; min-width: 173px; }
+    .btn-outline { min-width: 160px; color: #fff; border: 1px solid rgba(99,151,231,.8); background: transparent; }
+    .btn-outline:hover { background: rgba(68,111,190,.12); }
+    .hero-social { display: flex; align-items: center; gap: 22px; margin-top: 24px; direction: ltr; color: #9eacc2; font-size: 18px; }
+    .hero-social a:hover, .footer-social a:hover { color: #fff; }
+    .hero-visual { position: relative; height: 455px; display: flex; align-items: flex-end; justify-content: center; direction: ltr; }
+    .portrait-wrap {
+      height: 440px; width: min(400px, 100%); position: relative;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .portrait-wrap::before {
+      content: ""; position: absolute; width: 320px; height: 340px; bottom: 28px;
+      right: 15px; border-radius: 43% 57% 35% 65% / 45% 45% 55% 55%;
+      background: linear-gradient(145deg, rgba(133,84,255,.88), rgba(27,139,220,.7) 55%, rgba(69,214,220,.65));
+      filter: blur(.2px); transform: rotate(-10deg);
+    }
+    .portrait-wrap::after {
+      content: ""; position: absolute; width: 280px; height: 300px; bottom: 45px;
+      right: 40px; border-radius: 58% 42% 52% 48%;
+      background: linear-gradient(145deg, rgba(31,176,208,.72), rgba(112,69,245,.3));
+      filter: blur(1px); transform: rotate(16deg);
+    }
+    .portrait {
+      position: relative; z-index: 2; display: block; max-height: 440px;
+      max-width: 100%; object-fit: contain; object-position: bottom;
+      filter: drop-shadow(0 15px 24px rgba(0,0,0,.25));
+    }
+    .code-bubble {
+      position: absolute; z-index: 4; right: 7px; top: 145px;
+      width: 58px; height: 58px; border-radius: 50%;
+      display: grid; place-items: center; color: #fff; font: 700 25px Inter, sans-serif;
+      background: linear-gradient(135deg, rgba(57,169,255,.95), rgba(112,69,245,.95));
+      box-shadow: 0 8px 25px rgba(76,93,255,.32);
+    }
+
+    /* Shared section headings */
+    .section { position: relative; }
+    .section-title {
+      margin: 0; color: #fff; font-size: 25px; line-height: 1.5; font-weight: 800;
+    }
+    .title-row { display: flex; align-items: center; gap: 15px; margin-bottom: 22px; }
+    .title-line { width: 28px; height: 5px; border-radius: 4px; background: var(--purple-2); flex: 0 0 auto; }
+
+    /* About */
+    .about { padding: 60px 0 65px; background: #0c1222; }
+    .about-inner { display: grid; grid-template-columns: 528px 1fr; gap: 46px; align-items: center; direction: ltr; }
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #151d32; box-shadow: 0 12px 35px rgba(0,0,0,.18); }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .about-copy { direction: rtl; text-align: right; }
+    .about-copy .title-row { justify-content: flex-start; }
+    .about-text { margin: 0 0 18px; color: #d1d6e2; font-size: 15px; line-height: 2; }
+    .skills { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+    .skills li { display: flex; align-items: center; justify-content: flex-start; gap: 10px; color: #e0e3ed; font-size: 13px; }
+    .skill-check { width: 17px; height: 17px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--purple); color: white; font-size: 9px; flex: 0 0 auto; }
+    .more-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 45px; border: 1px solid #5b65b7; border-radius: 24px; padding: 0 18px; color: #fff; font-size: 13px; }
+    .more-btn:hover { background: rgba(112,69,245,.12); }
+
+    /* Experience */
+    .experience { padding: 65px 0 72px; background: #0b1020; border-top: 1px solid rgba(139,158,190,.06); }
+    .experience-heading { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 28px; }
+    .experience-heading .line { width: 100px; height: 2px; background: var(--purple-2); }
+    .experience-heading h2 { margin: 0; font-size: 23px; font-weight: 800; white-space: nowrap; }
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; direction: rtl; }
+    .timeline::before { content: ""; position: absolute; z-index: 0; height: 1px; top: 50%; left: 8%; right: 8%; background: rgba(72,101,156,.5); }
+    .timeline-dot { position: absolute; z-index: 2; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--purple-2); box-shadow: 0 0 10px rgba(133,84,255,.6); }
+    .timeline-dot.one { right: calc(33.333% - 4px); }
+    .timeline-dot.two { left: calc(33.333% - 4px); }
+    .experience-card {
+      position: relative; z-index: 1; min-height: 155px; padding: 20px 21px;
+      border-radius: 18px; background: linear-gradient(145deg, #252d46, #1d263d);
+      box-shadow: 0 10px 24px rgba(0,0,0,.12); text-align: right;
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
+    .job-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; border: 1px solid rgba(111,153,224,.55); color: #a58aff; font-size: 17px; }
+    .job-date { color: #e1e4ee; font-size: 14px; white-space: nowrap; }
+    .experience-card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #fff; }
+    .experience-card p { margin: 0; color: #aab5c9; font-size: 12px; line-height: 1.8; }
+    .portfolio-cta { display: flex; justify-content: center; margin-top: 30px; }
+    .portfolio-cta a { min-width: 185px; }
+
+    /* Footer */
+    .site-footer { background: #080d1a; border-top: 1px solid var(--line); padding: 38px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .75fr 1fr 1.05fr; gap: 42px; direction: rtl; padding-bottom: 32px; }
+    .footer-col { text-align: right; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; direction: ltr; margin-bottom: 12px; }
+    .footer-brand img { width: 34px; height: 34px; object-fit: contain; }
+    .footer-brand strong { font: 600 18px Inter, sans-serif; }
+    .footer-brand strong span { color: var(--purple-2); }
+    .footer-desc, .footer-col p { color: #aab4c8; font-size: 12px; line-height: 1.9; margin: 0; }
+    .footer-col h3 { color: #fff; font-size: 14px; margin: 0 0 14px; font-weight: 700; }
+    .footer-links { display: grid; gap: 8px; }
+    .footer-links a, .contact-list a { color: #aab4c8; font-size: 12px; }
+    .footer-links a:hover, .contact-list a:hover { color: #fff; }
+    .contact-list { display: grid; gap: 9px; direction: rtl; }
+    .contact-list span { color: #d8ddeb; margin-left: 5px; }
+    .newsletter-form { display: flex; align-items: center; gap: 4px; height: 42px; padding: 3px; background: #202b43; border-radius: 10px; margin-top: 13px; }
+    .newsletter-form input { width: 100%; min-width: 0; border: 0; outline: 0; color: #fff; background: transparent; padding: 0 10px; font-size: 12px; text-align: right; }
+    .newsletter-form input::placeholder { color: #8d9ab1; }
+    .newsletter-form button { border: 0; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 7px; color: #fff; background: var(--purple-2); cursor: pointer; }
+    .footer-divider { height: 1px; background: var(--line); }
+    .footer-bottom { min-height: 55px; display: flex; align-items: center; justify-content: space-between; direction: ltr; }
+    .footer-social { display: flex; align-items: center; gap: 25px; color: #aab4c8; font-size: 17px; }
+    .copyright { direction: rtl; color: #8995aa; font-size: 10px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header-inner { width: calc(100% - 40px); }
+      .main-nav { gap: 17px; }
+      .about-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-grid { gap: 25px; grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .site-header { height: 64px; }
+      .header-inner { width: calc(100% - 32px); }
+      .menu-toggle { display: block; order: 3; }
+      .brand { order: 1; }
+      .resume-btn { order: 2; min-width: 100px; }
+      .main-nav {
+        display: none; position: absolute; top: 63px; right: 0; left: 0; height: auto;
+        padding: 15px 24px 20px; background: #0d1425; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .main-nav.open { display: flex; }
+      .main-nav a { min-height: 42px; }
+      .main-nav a.active::after { right: auto; left: 0; bottom: 8px; transform: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 0; padding-top: 28px; }
+      .hero-copy { grid-row: 2; max-width: none; padding: 8px 0 32px; }
+      .hero-visual { grid-row: 1; height: 300px; }
+      .portrait-wrap { height: 300px; width: 290px; }
+      .portrait { max-height: 300px; }
+      .portrait-wrap::before { width: 235px; height: 245px; right: 20px; bottom: 18px; }
+      .portrait-wrap::after { width: 205px; height: 220px; right: 38px; bottom: 30px; }
+      .code-bubble { width: 48px; height: 48px; top: 95px; right: 5px; font-size: 20px; }
+      .hero-title { font-size: 31px; }
+      .hero-description { font-size: 14px; }
+      .hero-actions { flex-wrap: wrap; }
+      .about { padding: 45px 0; }
+      .about-inner { grid-template-columns: 1fr; }
+      .video-frame { order: 2; }
+      .about-copy { order: 1; }
+      .experience { padding: 48px 0; }
+      .experience-heading { gap: 10px; }
+      .experience-heading .line { width: 42px; }
+      .experience-heading h2 { font-size: 20px; }
+      .timeline { grid-template-columns: 1fr; gap: 14px; }
+      .timeline::before, .timeline-dot { display: none; }
+      .experience-card { min-height: 145px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+    }
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 32px); }
+      .brand img { width: 25px; height: 25px; }
+      .brand-name { font-size: 13px; }
+      .resume-btn { font-size: 11px; min-width: 92px; padding: 0 8px; }
+      .btn { width: 100%; }
+      .hero-actions { direction: rtl; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { gap: 14px; flex-direction: column; justify-content: center; padding: 15px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="home">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Torkan Studio">
+        <img src="images/Logo.png" alt="لوگوی Torkan Studio" onerror="this.style.display='none'">
+        <span class="brand-name">Torkan<span>.Studio</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="منوی اصلی">
+        <a class="active" href="#home">خانه</a>
+        <a href="#about">درباره من</a>
+        <a href="#experience">تجربیات</a>
+        <a href="portfolio.html">نمونه کارها</a>
+        <a href="#contact">تماس با من</a>
+      </nav>
+
+      <a class="resume-btn" href="resume.pdf" download>
+        <i class="fa-solid fa-download"></i>
+        <span>دانلود رزومه</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="heroTitle">
+            سلام، من محمد حسین ترکان هستم
+            <span>طراح وب و رابط کاربری</span>
+          </h1>
+          <p class="hero-description">من عاشق طراحی وب‌سایت‌های مدرن و ساخت تجربه‌های کاربری بهتر هستم.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="portfolio.html">
+              مشاهده نمونه کارها <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <a class="btn btn-outline" href="#about">
+              بیشتر درباره من <i class="fa-regular fa-user"></i>
+            </a>
+          </div>
+          <div class="hero-social" aria-label="شبکه‌های اجتماعی">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://t.me/MohammadMMrx" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-wrap">
+            <img class="portrait" src="images/Me.png" alt="تصویر محمد حسین ترکان"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('portrait-missing')">
+            <div class="code-bubble" aria-label="کدنویسی">&lt;/&gt;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="container about-inner">
+        <div class="video-frame">
+          <iframe
+            src="https://www.aparat.com/video/video/embed/videohash/pkav63p/vt/frame?titleShow=true"
+            title="ویدئوی معرفی"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="about-copy">
+          <div class="title-row">
+            <span class="title-line"></span>
+            <h2 class="section-title">درباره من</h2>
+          </div>
+          <p class="about-text">
+            من محمد حسین ترکان هستم، یک طراح وب و توسعه‌دهنده فرانت‌اند با چند سال تجربه در طراحی وب‌سایت‌های خلاقانه و کاربردی. هدف من این است که ایده‌ها را به تجربه‌های دیجیتال زیبا و کاربردی تبدیل کنم.
+          </p>
+          <ul class="skills">
+            <li><span class="skill-check"><i class="fa-solid fa-check"></i></span> تخصص در طراحی رابط کاربری (UI/UX)</li>
+            <li><span class="skill-check"><i class="fa-solid fa-check"></i></span> توسعه فرانت‌اند با <bdi dir="ltr">HTML, CSS, JavaScript</bdi></li>
+            <li><span class="skill-check"><i class="fa-solid fa-check"></i></span> علاقه‌مند به یادگیری مداوم</li>
+          </ul>
+          <a class="more-btn" href="#contact">بیشتر بدانید <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section" id="experience">
+      <div class="container">
+        <div class="experience-heading">
+          <span class="line"></span>
+          <h2>تجربیات من</h2>
+          <span class="line"></span>
+        </div>
+
+        <div class="timeline">
+          <span class="timeline-dot one"></span>
+          <span class="timeline-dot two"></span>
+
+          <article class="experience-card">
+            <div class="card-top">
+              <span class="job-icon"><i class="fa-solid fa-briefcase"></i></span>
+              <span class="job-date">۱۴۰۰ - تا امروز</span>
+            </div>
+            <h3>طراح وب و توسعه‌دهنده فرانت‌اند</h3>
+            <p>در زمینه طراحی و توسعه وب‌سایت‌های مدرن بهینه</p>
+          </article>
+
+          <article class="experience-card">
+            <div class="card-top">
+              <span class="job-icon"><i class="fa-solid fa-pen-ruler"></i></span>
+              <span class="job-date">۱۳۹۸ - ۱۳۹۸</span>
+            </div>
+            <h3>طراح رابط کاربری (UI/UX)</h3>
+            <p>طراحی رابط کاربری برای اپلیکیشن‌ها و وب‌سایت‌ها</p>
+          </article>
+
+          <article class="experience-card">
+            <div class="card-top">
+              <span class="job-icon"><i class="fa-solid fa-code"></i></span>
+              <span class="job-date">۱۳۹۶ - ۱۳۹۶</span>
+            </div>
+            <h3>توسعه‌دهنده وب</h3>
+            <p>توسعه وب‌سایت‌های شرکتی و فروشگاهی</p>
+          </article>
+        </div>
+
+        <div class="portfolio-cta">
+          <a class="btn btn-primary" href="portfolio.html">مشاهده نمونه کارها <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="footer-brand" href="#home">
+            <img src="images/Logo.png" alt="لوگو" onerror="this.style.display='none'">
+            <strong>Torkan<span>.Studio</span></strong>
+          </a>
+          <p class="footer-desc">طراحی، توسعه و خلق تجربه‌های دیجیتال بهتر</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>لینک‌های سریع</h3>
+          <nav class="footer-links" aria-label="لینک‌های سریع">
+            <a href="#home">خانه</a>
+            <a href="#about">درباره من</a>
+            <a href="portfolio.html">نمونه کارها</a>
+            <a href="#contact">تماس با من</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3>ارتباط با من</h3>
+          <div class="contact-list">
+            <a href="mailto:torkanstudio@gmail.com"><span>ایمیل:</span><bdi dir="ltr">torkanstudio@gmail.com</bdi></a>
+            <a href="https://t.me/MohammadMMrx"><span>تلگرام:</span><bdi dir="ltr">@MohammadMMrx</bdi></a>
+            <a href="#"><span>اینستاگرام:</span><bdi dir="ltr">mohammad.mrx</bdi></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>عضویت در خبرنامه</h3>
+          <p>برای دریافت جدیدترین مطالب، ایمیل خود را وارد کنید.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="ایمیل شما" aria-label="ایمیل شما" required>
+            <button type="submit" aria-label="ارسال"><i class="fa-brands fa-telegram"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div class="footer-social" aria-label="شبکه‌های اجتماعی">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://t.me/MohammadMMrx" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+        <small class="copyright">© ۱۴۰۴ تمامی حقوق محفوظ است.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // منوی موبایل
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // بستن منو پس از انتخاب لینک
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    // مشخص کردن لینک فعال منو بر اساس بخش قابل مشاهده
+    const sections = document.querySelectorAll("main section[id], main .hero");
+    const navLinks = document.querySelectorAll(".main-nav a[href^='#']");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle(
+            "active", link.getAttribute("href") === "#" + entry.target.id
+          ));
+          if (entry.target.classList.contains("hero")) {
+            navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#home"));
+          }
+        }
+      });
+    }, { threshold: 0.35 });
+    sections.forEach(section => observer.observe(section));
+
+    // فرم خبرنامه: آماده اتصال به سرویس ارسال ایمیل
+    document.getElementById("newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = event.currentTarget.querySelector("input").value.trim();
+      if (email) {
+        alert("ایمیل شما ثبت شد. برای ارسال واقعی، فرم را به سرویس خبرنامه متصل کنید.");
+        event.currentTarget.reset();
+      }
+    });
+  </script>
+</body>
+</html>
